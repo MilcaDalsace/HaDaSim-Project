@@ -1,6 +1,5 @@
 from database import supabase
 from models import Student, Location
-#from .teachers import get_teacher
 
 # Create a new student
 async def create_student(data: Student):
@@ -14,7 +13,7 @@ async def create_student(data: Student):
     except Exception as e:
         return (f"Error creating student: {e}")
 
-
+# Get Student by ID
 async def get_student_by_id(id: int):
     try:
         response = supabase.table("Students") \
@@ -26,7 +25,7 @@ async def get_student_by_id(id: int):
         return students_result
     except Exception as e:
         return (f"Error fetching student: {e}")
-    
+
 # Get Student by class
 async def get_student_by_grade(grade_name: str):
     try:
@@ -47,6 +46,7 @@ async def get_student_by_grade(grade_name: str):
     except Exception as e:
         return (f"Error fetching student: {e}")
 
+# Get Students locations
 async def getStudentsLocations():
     try:
         response = supabase.table("Students") \
@@ -55,7 +55,6 @@ async def getStudentsLocations():
         
         students_locations = [
             {
-                #"id": s["id"],
                 "location": s["location"]
             }
             for s in response.data
@@ -65,12 +64,12 @@ async def getStudentsLocations():
     except Exception as e:
         return (f"Error fetching students locations: {e}")
 
-
-async def setStudentsLocations(location: Location):
+# set Student location
+async def setStudentLocation(location: Location):
     try:
         response = supabase.table("Students") \
         .update({"location": location.location_json}) \
-            .eq("id", location.location_json["id"]) \
+            .eq("id", location.location_json["ID"]) \
                     .execute()
         
         student_res= response.data[0]

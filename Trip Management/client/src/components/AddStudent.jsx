@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { addStudent } from "../api";
 
+// A component for adding a new student
 export default function AddStudent() {
   const [idNumber, setIdNumber] = useState("");  
   const [name, setName] = useState("");
@@ -11,6 +12,7 @@ export default function AddStudent() {
   const [message="", setMessage] = useState('');
   const [isVisible, setIsVisible] = useState(false);    
   
+  // function to show success message after adding a student, and hide it after 3 seconds
   const showMessage = () => {
     setMessage('התלמידה נוספה בהצלחה!');
     setIsVisible(true);
@@ -18,12 +20,12 @@ export default function AddStudent() {
     setName("");
     setGradeName("");
 
-    // הסתרת ההודעה לאחר 3 שניות (3000 מילישניות)
     setTimeout(() => {
       setIsVisible(false);
     }, 3000);
   };
 
+  // function to handle adding a student
   const handleAddStudent = async () => {
     setError("");
 
@@ -36,27 +38,13 @@ export default function AddStudent() {
       setError("תעודת זהות לא תקינה");
       return;
     }
-
-    /* try {
-      const res = await addStudent(idNumber, name, gradeName);
-      console.log("Response:", res);
-      console.log("Response:", res["gradeName"]);
-      const studentsData = JSON.parse(sessionStorage.getItem("students"));
-      console.log("Response:", studentsData);
-      if(res.gradeName == sessionStorage.getItem("teacher").grade_name)
-        studentsData.push(res);
-        sessionStorage.setItem("students", JSON.stringify(studentsData));
-      console.log("Response:", res);
-      showMessage();
-    } catch (err) {
-      setError("שגיאה בשרת");
-    } */
+    
       try {
         const res = await addStudent(idNumber, name, gradeName);
         console.log("Response:", res);
       
         let studentsData = JSON.parse(sessionStorage.getItem("students")) || [];
-        const teacher = JSON.parse(sessionStorage.getItem("teacher"));        
+        const teacher = JSON.parse(sessionStorage.getItem("teacher"));
         if (res.grade_name === teacher.grade_name) {
           studentsData.push(res);
           sessionStorage.setItem("students", JSON.stringify(studentsData));
@@ -64,14 +52,14 @@ export default function AddStudent() {
         showMessage();
       
       } catch (err) {
-        console.error(err); // חשוב לראות את השגיאה האמיתית
+        console.error(err);
         setError("שגיאה בשרת");
       }
   };
 
   return (
-    <div style={{ textAlign: "center", marginTop: "100px" }}>
-      <h2>הוספת תלמידה חדשה</h2>
+    <div style={{ textAlign: "center" }}>
+      <h2>רישום תלמידה חדשה</h2>
 
       <input
         type="number"
@@ -92,7 +80,7 @@ export default function AddStudent() {
         placeholder="כיתה"
       />
 
-      <button onClick={handleAddStudent}>הוספה</button>
+      <button className="toggle-btn" onClick={handleAddStudent}>הרשמה</button>
       {isVisible && (
         <div>
           {message}

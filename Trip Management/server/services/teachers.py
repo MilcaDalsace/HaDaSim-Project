@@ -3,20 +3,16 @@ from database import supabase
 from models import Teacher, TeacherLogin
 from .students import get_student_by_grade #, get_student_by_id
 
-
+# Teacher login - returns teacher details and list of students in the same grade
 async def login_teacher(data: TeacherLogin):
-    # שולח שאילתה ל-supabase: תחפש בטבלת teachers שורה שה-id_number שלה שווה למה שהגיע
     teacher_res = await get_teacher(data.id)
     print("teacher_res:", teacher_res)
-    # שולח שאילתה נוספת: תחפש את כל התלמידות שה-grade_name שלהן שווה לכיתה של המורה
     students_res = await get_student_by_grade(teacher_res["grade_name"])
-
-    # מחזיר את פרטי המורה ורשימת התלמידות יחד
+    
     return {
         "teacher": teacher_res,
         "students": students_res
     }
-
 
 # get teacher by ID
 async def get_teacher(teacher_id: int):

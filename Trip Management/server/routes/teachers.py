@@ -1,11 +1,10 @@
-from fastapi import APIRouter        # כלי לבניית ראוטר
-from models import TeacherLogin, Teacher     # מבנה הנתונים של הכניסה
-from services import teachers as teacher_service  # מייבא את כל הלוגיקה
+from fastapi import APIRouter
+from models import TeacherLogin, Teacher
+from services import teachers as teacher_service
 
-router = APIRouter()  # יוצר ראוטר חדש
+router = APIRouter()
 
-# מגדיר נתיב POST על הכתובת /login
-# כשמגיעה בקשה כאן — היא עוברת ישר ל-service
+
 @router.post("/login")
 async def login(data: TeacherLogin):
     return await teacher_service.login_teacher(data)

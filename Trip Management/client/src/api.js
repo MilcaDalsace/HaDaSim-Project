@@ -1,40 +1,40 @@
 const BASE_URL = "http://localhost:8000/api";
 
 
-
-// פונקציה שמקבלת תעודת זהות ושולחת ל-FastAPI
+// loginTeacher function sends a POST request to the server to log in a teacher using their ID.
 export const loginTeacher = async (id) => {
-  // שולח בקשת GET עם תעודת הזהות בתוך ה-body
   const response = await fetch(`${BASE_URL}/teachers/login`, {
-    method: "POST",  // משתמש ב-POST כי אנחנו שולחים נתונים לשרת
+    method: "POST", 
     headers: {
-      "Content-Type": "application/json",  // אומר לשרת שהנתונים הם JSON
+      "Content-Type": "application/json", 
     },
-    body: JSON.stringify({ id: id }),  // ממיר לפורמט JSON
+    body: JSON.stringify({ id: id }),
   });
-  // אם השרת החזיר שגיאה (404, 500 וכו')
+  
   if (!response.ok) {
-    throw new Error("מורה לא נמצאה");  // זורק שגיאה שתיתפס ב-Login.jsx
+    throw new Error("מורה לא נמצאה");
   }
 
-  return response.json();  // ממיר את התשובה מ-JSON לאובייקט JS
+  return response.json();
 };
 
+// addStudent function sends a POST request to the server to add a new student with the provided ID, name, and grade.
 export const addStudent = async (id, name, grade_name) => {
   const response = await fetch(`${BASE_URL}/students/createStudent`, {
     method: "POST",
     headers: {
-      "Content-Type": "application/json",  // אומר לשרת שהנתונים הם JSON
+      "Content-Type": "application/json",
     },
-    body: JSON.stringify({ id: id, name: name, grade_name: grade_name}),  // ממיר לפורמט JSON
+    body: JSON.stringify({ id: id, name: name, grade_name: grade_name}),
   });
   if (!response.ok) {
-    throw new Error("תלמידה לא הוכנסה");  // זורק שגיאה שתיתפס ב-Login.jsx
+    throw new Error("תלמידה לא הוכנסה");
   }
 
-  return response.json();  // ממיר את התשובה מ-JSON לאובייקט JS
+  return response.json();
 };
 
+// addTeacher function sends a POST request to the server to add a new teacher with the provided ID, name, and grade.
 export const addTeacher = async (id, name, grade_name) => {
   const response = await fetch(`${BASE_URL}/teachers/createTeacher`, {
     method: "POST",
@@ -44,22 +44,23 @@ export const addTeacher = async (id, name, grade_name) => {
     body: JSON.stringify({ id: id, name: name, grade_name: grade_name}),  // ממיר לפורמט JSON
   });
   if (!response.ok) {
-    throw new Error("מורה לא הוכנסה");  // זורק שגיאה שתיתפס ב-Login.jsx
+    throw new Error("מורה לא הוכנסה");
   }
 
-  return response.json();  // ממיר את התשובה מ-JSON לאובייקט JS
+  return response.json();
 };
 
+// getStudentsLocations function sends a GET request to the server to retrieve the locations of students.
 export const getStudentsLocations = async () => {
   const response = await fetch(`${BASE_URL}/students/getStudentsLocations`, {
     method: "GET",
     headers: {
-      "Content-Type": "application/json",  // אומר לשרת שהנתונים הם JSON
+      "Content-Type": "application/json",
     },
   });
   if (!response.ok) {
-    throw new Error("לא ניתן לקבל מיקומים");  // זורק שגיאה שתיתפס ב-Login.jsx
+    throw new Error("לא ניתן לקבל מיקומים");
   }
 
-  return response.json();  // ממיר את התשובה מ-JSON לאובייקט JS
+  return response.json();
 };

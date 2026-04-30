@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { addTeacher, loginTeacher } from "../api";
+import { addTeacher} from "../api";
 
+// AddTeacher component allows adding a new teacher by providing their ID, name, and grade.
 export default function AddTeacher() {
-  const [idNumber, setIdNumber] = useState("");  
+  const [idNumber, setIdNumber] = useState("");
   const [name, setName] = useState("");
   const [gradeName, setGradeName] = useState("");    
   const [error, setError] = useState(""); 
@@ -11,6 +12,7 @@ export default function AddTeacher() {
   const [message="", setMessage] = useState('');
   const [isVisible, setIsVisible] = useState(false);    
   
+  // showMessage function displays a success message for 3 seconds after a teacher is added successfully.
   const showMessage = () => {
     setMessage('נרשמת בהצלחה!');
     setIsVisible(true);
@@ -18,12 +20,13 @@ export default function AddTeacher() {
     setName("");
     setGradeName("");
 
-    // הסתרת ההודעה לאחר 3 שניות (3000 מילישניות)
     setTimeout(() => {
       setIsVisible(false);
     }, 3000);
   };
 
+/* handleAddTeacher function sends a request to add a new teacher. If successful,
+ it stores the teacher and students data in session storage and navigates to the teachers page. */
   const handleAddTeacher = async () => {
     setError("");
 
@@ -74,7 +77,7 @@ export default function AddTeacher() {
         placeholder="כיתה"
       />
 
-      <button onClick={handleAddTeacher}>הוספה</button>
+      <button className="toggle-btn" onClick={handleAddTeacher} >הוספה</button>
       {isVisible && (
         <div>
           {message}

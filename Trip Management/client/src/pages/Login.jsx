@@ -3,10 +3,14 @@ import { useNavigate } from "react-router-dom";
 import AddTeacher from "../components/AddTeacher";
 import { loginTeacher} from "../api";
 
+/* Login component allows teachers to log in using their ID number.
+It also provides an option to add a new teacher. */
 export default function Login() {
-  const [idNumber, setIdNumber] = useState("");      
-  const [error, setError] = useState(""); 
-  const navigate = useNavigate();          
+  const [idNumber, setIdNumber] = useState("");
+  const [error, setError] = useState("");
+    const [showAddTeacher, setShowAddTeacher] = useState(false);
+  
+  const navigate = useNavigate();
 
   const handleLogin = async () => {
     setError("");
@@ -33,7 +37,7 @@ export default function Login() {
   };
 
   return (
-    <div style={{ textAlign: "center", marginTop: "100px" }}>
+    <div style={{ textAlign: "center", marginTop: "5%", width: "40%", marginLeft: "30%" }}>
       <h2>כניסת מורה</h2>
 
       <input
@@ -43,8 +47,12 @@ export default function Login() {
         placeholder="תעודת זהות"
       />
 
-      <button onClick={handleLogin}>התחבר</button>
-      <AddTeacher />
+      <button className="toggle-btn" onClick={handleLogin}>התחבר</button>
+
+      <button className="toggle-btn" 
+        onClick={() => setShowAddTeacher(prev => !prev)}>
+        {showAddTeacher ? "סגור" : "הוסף מורה"}
+      </button> {showAddTeacher && <AddTeacher />}
       {error && <p style={{ color: "red" }}>{error}</p>}
     </div>
   );
