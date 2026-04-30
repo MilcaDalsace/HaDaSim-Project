@@ -1,6 +1,6 @@
 from database import supabase
 from models import Student, Location
-from .teachers import get_teacher
+#from .teachers import get_teacher
 
 # Create a new student
 async def create_student(data: Student):

@@ -1,7 +1,7 @@
 from fastapi import APIRouter
 from database import supabase
 from models import Teacher, TeacherLogin
-from .students import get_student_by_grade, get_student_by_id
+from .students import get_student_by_grade #, get_student_by_id
 
 
 async def login_teacher(data: TeacherLogin):
